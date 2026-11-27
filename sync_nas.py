@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import io
 import json
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlparse
@@ -30,7 +31,8 @@ def sync(destination):
         raise ValueError("目标必须是 Web Station 下独立的 qinghai-road-cost-info 绝对目录")
     if not destination.parent.is_dir():
         raise ValueError("Web Station 文档根目录不存在")
-    archive = fetch(f"https://codeload.github.com/{REPOSITORY}/zip/refs/heads/main")
+    cache_slot = int(time.time()) // 60
+    archive = fetch(f"https://codeload.github.com/{REPOSITORY}/zip/refs/heads/main?check={cache_slot}")
     assets = {}
     with ZipFile(io.BytesIO(archive)) as snapshot:
         for name in FILES:
