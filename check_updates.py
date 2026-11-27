@@ -8,11 +8,18 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlencode, urljoin, urlparse
 from urllib.request import Request, urlopen
 
 HOST = "https://jtyst.qinghai.gov.cn"
 SOURCE = HOST + "/jtyst/zwgk/zfxxgkml/xmjs/jsss/index.html"
+SEARCH = HOST + "/search/pcRender?" + urlencode({
+    "sr": "score desc",
+    "pageId": "e1bc7434531746748cf996e712884aae",
+    "ext": "siteId:3417b4dd6a7942b3b345a425a71a29f6",
+    "pNo": 1,
+    "q": "公路工程造价管理信息",
+})
 CATALOG = Path(__file__).with_name("catalog.js")
 PREFIX = "window.roadCostCatalog = "
 NOTICE = re.compile(r"/jtyst/(\d{4})-(\d{2})/(\d{2})/article_\d+\.html")
@@ -75,12 +82,12 @@ def fetch_pdf(url):
     return content
 
 
-def discover():
+def discover_source(source):
     issues = {}
-    for href, title in Links(fetch(SOURCE).decode("utf-8")).links:
+    for href, title in Links(fetch(source).decode("utf-8-sig")).links:
         title = "".join(title.split())
         match = TITLE.search(title)
-        article = official_url(SOURCE, href, NOTICE)
+        article = official_url(source, href, NOTICE)
         if not (match and article):
             continue
         date = NOTICE.fullmatch(urlparse(article).path)
@@ -93,7 +100,22 @@ def discover():
             "article": article, "pdf": None,
         }
     if not issues:
-        raise ValueError("官方栏目未匹配到期刊，保留原目录并检查栏目版式")
+        raise ValueError("未匹配到期刊，请检查页面版式")
+    return issues
+
+
+def discover():
+    issues = {}
+    for name, source in (("发布栏目", SOURCE), ("站内搜索", SEARCH)):
+        try:
+            found = discover_source(source)
+        except (OSError, ValueError) as exc:
+            print(f"{name}检查失败：{exc}", file=sys.stderr)
+        else:
+            issues.update(found)
+            print(f"{name}匹配 {len(found)} 条。")
+    if not issues:
+        raise RuntimeError("两个官网入口均未获得有效目录，保留当前版本")
     return issues
 
 
@@ -143,7 +165,7 @@ def main():
                 print(f"{'新期' if previous is None else '变更'} {updated['title']} {url}")
                 changes += 1
             issues[url] = updated
-    print(f"官网栏目匹配 {len(candidates)} 条，目录累计 {len(issues)} 条，变更 {changes} 条。")
+    print(f"官网去重后匹配 {len(candidates)} 条，目录累计 {len(issues)} 条，变更 {changes} 条。")
     if args.write and changes:
         ordered = sorted(issues.values(), key=lambda item: (item["posted"], item["number"]), reverse=True)
         content = PREFIX + json.dumps({"issues": ordered}, ensure_ascii=False, indent=2) + ";\n"
