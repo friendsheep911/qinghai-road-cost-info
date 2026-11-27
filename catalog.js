@@ -1,0 +1,8 @@
+window.roadCostCatalog = {
+  "issues": [
+    {"title":"青海省公路工程造价管理信息第4期总第170期","year":2026,"number":4,"total":170,"months":"7–8月","signed":"2026-08-25","posted":"2026-08-27","article":"https://jtyst.qinghai.gov.cn/jtyst/2026-08/27/article_2026082717195258814.html","pdf":"https://jtyst.qinghai.gov.cn/jtyst/2026-08/27/528aa63af92043f08d5ab0e4aea05f95/2026082717190139700.pdf"},
+    {"title":"青海公路工程造价管理信息第3期","year":null,"number":3,"total":null,"months":null,"signed":null,"posted":"2026-08-03","article":"https://jtyst.qinghai.gov.cn/jtyst/2026-08/03/article_2026080308525866150.html","pdf":null},
+    {"title":"青海公路工程造价管理信息第2期","year":2026,"number":2,"total":168,"months":"3–4月","signed":"2026-04-25","posted":"2026-08-03","article":"https://jtyst.qinghai.gov.cn/jtyst/2026-08/03/article_2026080308521386581.html","pdf":"https://jtyst.qinghai.gov.cn/jtyst/2026-08/03/e61f6953c8a94fec88066487bc4bfc67/2026080308520027260.pdf"},
+    {"title":"青海公路工程造价管理信息第1期","year":2026,"number":1,"total":167,"months":"1–2月","signed":"2026-02-25","posted":"2026-08-03","article":"https://jtyst.qinghai.gov.cn/jtyst/2026-08/03/article_2026080308503650811.html","pdf":"https://jtyst.qinghai.gov.cn/jtyst/2026-08/03/c36c67a0757e43b2b868a20aa1e1b196/2026080308501111544.pdf"}
+  ]
+};

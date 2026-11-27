@@ -1,0 +1,22 @@
+:root { color-scheme: light; font: 100%/1.6 system-ui, "Microsoft YaHei", sans-serif; color: #172b34; background: #f3f7f8; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.container { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+.banner { background: #113540; border-block-start: .3rem solid #58c1aa; color: white; padding: 2rem 0 2.5rem; }
+.banner p { color: #dbefed; margin: .5rem 0 1rem; }
+.banner a { color: #a8f3e0; }
+h1 { font-size: clamp(1.55rem, 4vw, 2.45rem); line-height: 1.25; margin: 0; }
+h2 { font-size: 1.4rem; margin: 0 0 1rem; }
+main { padding-block: 2rem 4rem; }
+.filters { display: flex; gap: 1rem; flex-wrap: wrap; }
+label { display: grid; gap: .3rem; font-size: .94rem; font-weight: 600; }
+select, input { border: 1px solid #829aa2; border-radius: .4rem; padding: .55rem .65rem; background: white; color: inherit; font: inherit; }
+select { appearance: none; padding-inline-end: 2rem; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23284750' stroke-width='1.6'/%3E%3C/svg%3E") right .55rem center / 1rem no-repeat; }
+.scroll { overflow-x: auto; background: white; border: 1px solid #cfdbdf; border-radius: .6rem; }
+table { border-collapse: collapse; width: 100%; min-width: 42rem; }
+th, td { padding: .8rem 1rem; text-align: left; border-bottom: 1px solid #dee7ea; }
+th { background: #e2eef0; }
+tr:last-child td { border-bottom: 0; }
+td a { margin-inline-end: .8rem; white-space: nowrap; color: #075c51; }
+.note, #count { color: #435b63; font-size: .9rem; }
+:focus-visible { outline: 3px solid #148774; outline-offset: 2px; }

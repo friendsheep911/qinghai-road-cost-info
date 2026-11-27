@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>青海公路工程造价管理信息系统</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="banner"><div class="container">
+    <h1>青海公路工程造价管理信息系统</h1>
+    <p>查询青海省交通运输厅发布的公路工程造价期刊。</p>
+    <a href="https://jtyst.qinghai.gov.cn/jtyst/zwgk/zfxxgkml/xmjs/jsss/index.html" target="_blank" rel="noopener noreferrer">查看官网发布栏目</a>
+  </div></header>
+  <main class="container">
+    <section aria-labelledby="catalog-title">
+      <h2 id="catalog-title">期刊目录</h2>
+      <div class="filters">
+        <label>刊载年度 <select id="year"><option value="">全部年度</option></select></label>
+        <label>查找期刊 <input id="query" type="search" placeholder="例如 第4期、170、7–8月"></label>
+      </div>
+      <p id="count" role="status">正在加载目录…</p>
+      <div class="scroll" tabindex="0" aria-label="期刊目录表格">
+        <table>
+          <thead><tr><th scope="col">期次</th><th scope="col">价格适用月份</th><th scope="col">原刊落款</th><th scope="col">官网上网</th><th scope="col">官方来源</th></tr></thead>
+          <tbody id="issues"></tbody>
+        </table>
+      </div>
+      <p class="note">“待核验”表示对应字段尚未从原刊确认。</p>
+    </section>
+  </main>
+</body>
+</html>
